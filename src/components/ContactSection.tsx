@@ -1,0 +1,72 @@
+import { motion } from 'framer-motion';
+import { ArrowUpRight } from 'lucide-react';
+import { GitHubIcon } from './GitHubIcon';
+import { BRAND_INFO } from '../data/portfolio';
+
+interface ContactSectionProps {
+  onOpenInquiry: () => void;
+}
+
+export function ContactSection({ onOpenInquiry }: ContactSectionProps) {
+  return (
+    <section
+      id="contact"
+      className="relative bg-[#101114] py-28 md:py-40 border-t border-[#C7A96B]/12 overflow-hidden"
+    >
+      {/* Subtle gold ambient lighting */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[680px] h-[420px] rounded-full bg-[#C7A96B]/[0.07] blur-[150px]"
+      />
+
+      <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-10">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+          className="max-w-3xl space-y-8"
+        >
+          <span className="font-mono text-xs uppercase tracking-[0.26em] text-[#C7A96B] block">
+            05 / YOUR NEXT MOVE
+          </span>
+
+          <h2 className="font-display text-5xl sm:text-6xl md:text-7xl lg:text-[5.25rem] font-bold leading-[0.98] tracking-[-0.03em] text-[#F4F2ED]">
+            Have something
+            <br />
+            <span className="text-[#E6D5A7]">good in mind?</span>
+          </h2>
+
+          <p className="max-w-xl text-lg md:text-xl leading-relaxed text-[#A7A7A5]">
+            Let’s turn the idea into something useful, thoughtful and built to
+            last.
+          </p>
+
+          <div className="flex flex-wrap items-center gap-4 pt-4">
+            <button
+              id="contact-start-project-btn"
+              type="button"
+              onClick={onOpenInquiry}
+              className="group inline-flex items-center gap-3 px-8 py-4 bg-[#C7A96B] text-[#101114] font-mono text-xs uppercase tracking-[0.18em] font-medium hover:bg-[#E6D5A7] transition-colors duration-300 cursor-pointer"
+            >
+              <span>Start a Project</span>
+              <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </button>
+
+            <a
+              id="contact-github-btn"
+              href={BRAND_INFO.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex items-center gap-3 px-8 py-4 border border-[#C7A96B]/35 bg-[#17181B]/80 text-[#F4F2ED] font-mono text-xs uppercase tracking-[0.18em] hover:border-[#C7A96B] hover:text-[#E6D5A7] transition-colors duration-300"
+            >
+              <GitHubIcon className="w-4 h-4 text-[#C7A96B]" />
+              <span>Connect on GitHub</span>
+              <ArrowUpRight className="w-4 h-4 text-[#A7A7A5] group-hover:text-[#E6D5A7] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </a>
+          </div>
+        </motion.div>
+      </div>
+    </section>
+  );
+}
