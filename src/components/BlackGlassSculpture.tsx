@@ -126,14 +126,15 @@ export function BlackGlassSculpture({ triggerRef }: BlackGlassSculptureProps) {
     const resize = (redraw = false) => {
       if (!isMounted) return;
       const rect = canvas.getBoundingClientRect();
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const maxDpr = window.innerWidth < 768 ? 1.5 : 2;
+      dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
       width = rect.width;
       height = rect.height;
       canvas.width = Math.max(1, Math.floor(width * dpr));
       canvas.height = Math.max(1, Math.floor(height * dpr));
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       if (redraw && width > 0 && height > 0) {
-        renderFrame();
+        renderFrame(0.016);
       }
     };
 
@@ -161,11 +162,12 @@ export function BlackGlassSculpture({ triggerRef }: BlackGlassSculptureProps) {
     const lightDir1 = normalize({ x: 0.65, y: -0.55, z: 0.75 });
     const lightDir2 = normalize({ x: -0.8, y: 0.4, z: 0.3 });
 
-    const renderFrame = () => {
+    const renderFrame = (dt: number) => {
       ctx.clearRect(0, 0, width, height);
 
-      state.mouseX += (state.targetMouseX - state.mouseX) * 0.06;
-      state.mouseY += (state.targetMouseY - state.mouseY) * 0.06;
+      const smooth = 1 - Math.exp(-3.6 * dt);
+      state.mouseX += (state.targetMouseX - state.mouseX) * smooth;
+      state.mouseY += (state.targetMouseY - state.mouseY) * smooth;
 
       const cx = width * 0.5;
       const cy = height * 0.5 - state.scrollProgress * 36;
@@ -320,13 +322,30 @@ export function BlackGlassSculpture({ triggerRef }: BlackGlassSculptureProps) {
     let rafId = 0;
     let inViewport = true;
     let tabVisible = !document.hidden;
+    let lastTime = performance.now();
+    let lastRenderTime = lastTime;
 
     const shouldAnimate = () => !prefersReducedMotion && inViewport && tabVisible;
 
-    const tick = () => {
+    const tick = (now: number) => {
       rafId = 0;
-      state.time += 0.012;
-      renderFrame();
+      const isPhone = window.innerWidth < 768;
+      const minFrameMs = isPhone ? 1000 / 30 : 0;
+
+      if (minFrameMs > 0 && now - lastRenderTime < minFrameMs) {
+        if (shouldAnimate()) {
+          rafId = requestAnimationFrame(tick);
+        }
+        return;
+      }
+
+      const dt = Math.min((now - lastTime) / 1000, 0.1);
+      lastTime = now;
+      lastRenderTime = now;
+
+      state.time += dt * 0.72;
+      renderFrame(dt);
+
       if (shouldAnimate()) {
         rafId = requestAnimationFrame(tick);
       }
@@ -335,6 +354,8 @@ export function BlackGlassSculpture({ triggerRef }: BlackGlassSculptureProps) {
     const syncAnimationState = () => {
       if (shouldAnimate()) {
         if (!rafId) {
+          lastTime = performance.now();
+          lastRenderTime = lastTime;
           rafId = requestAnimationFrame(tick);
         }
       } else if (rafId) {
@@ -364,7 +385,11 @@ export function BlackGlassSculpture({ triggerRef }: BlackGlassSculptureProps) {
     };
     document.addEventListener('visibilitychange', onVisibilityChange);
 
-    tick();
+    // Draw initial frame immediately; start rAF loop only if animated
+    renderFrame(0.016);
+    if (shouldAnimate()) {
+      rafId = requestAnimationFrame(tick);
+    }
 
     return () => {
       isMounted = false;
