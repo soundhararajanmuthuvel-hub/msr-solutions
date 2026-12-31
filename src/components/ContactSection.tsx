@@ -67,11 +67,11 @@ export function ContactSection({ onOpenInquiry }: ContactSectionProps) {
           </div>
 
           {/* Direct Email & WhatsApp channels */}
-          <div className="pt-6 border-t border-[#C7A96B]/15 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-8 text-sm">
+          <div className="pt-6 border-t border-[#C7A96B]/15 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-8 text-sm">
             <a
               id="contact-email-link"
               href={`mailto:${BRAND_INFO.email}`}
-              className="inline-flex items-center gap-2.5 text-[#A7A7A5] hover:text-[#E6D5A7] transition-colors break-all"
+              className="min-h-[44px] inline-flex items-center gap-2.5 text-[#A7A7A5] hover:text-[#E6D5A7] transition-colors break-all"
             >
               <Mail className="w-4 h-4 text-[#C7A96B] shrink-0" />
               <span>{BRAND_INFO.email}</span>
@@ -82,7 +82,7 @@ export function ContactSection({ onOpenInquiry }: ContactSectionProps) {
               href={`https://wa.me/${BRAND_INFO.whatsappNumber}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2.5 text-[#A7A7A5] hover:text-[#E6D5A7] transition-colors"
+              className="min-h-[44px] inline-flex items-center gap-2.5 text-[#A7A7A5] hover:text-[#E6D5A7] transition-colors"
             >
               <MessageCircle className="w-4 h-4 text-[#C7A96B] shrink-0" />
               <span>WhatsApp: {BRAND_INFO.whatsappDisplay}</span>

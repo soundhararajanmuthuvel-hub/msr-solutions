@@ -70,6 +70,7 @@ export function Navbar({ onOpenInquiry }: NavbarProps) {
           <a
             href="#hero"
             aria-label="MSR SOLUTIONS Home"
+            className="min-h-[44px] inline-flex items-center"
           >
             <BrandLogo />
           </a>

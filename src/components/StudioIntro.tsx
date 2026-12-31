@@ -38,7 +38,7 @@ export function StudioIntro() {
               <a
                 id="studio-about-cta"
                 href="#about"
-                className="group inline-flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-[#E6D5A7] hover:text-[#F4F2ED] transition-colors"
+                className="group min-h-[44px] inline-flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-[#E6D5A7] hover:text-[#F4F2ED] transition-colors"
               >
                 <span className="border-b border-[#C7A96B]/45 pb-1 group-hover:border-[#E6D5A7] transition-colors">
                   About Me
