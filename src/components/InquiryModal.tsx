@@ -1,9 +1,10 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Check, Copy, Mail, MessageCircle, X } from 'lucide-react';
 import { GitHubIcon } from './GitHubIcon';
 import { BRAND_INFO, PROJECT_TYPES, type InquiryDraft } from '../data/portfolio';
 import { lockBackgroundScroll, unlockBackgroundScroll } from '../utils/scrollLock';
+import { useFocusTrap } from '../utils/useFocusTrap';
 
 interface InquiryModalProps {
   open: boolean;
@@ -19,19 +20,17 @@ export function InquiryModal({
   onClose,
 }: InquiryModalProps) {
   const [copied, setCopied] = useState(false);
+  const modalRef = useRef<HTMLDivElement | null>(null);
+
+  useFocusTrap(open, modalRef, onClose);
 
   useEffect(() => {
     if (!open) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
     lockBackgroundScroll();
-    window.addEventListener('keydown', onKeyDown);
     return () => {
       unlockBackgroundScroll();
-      window.removeEventListener('keydown', onKeyDown);
     };
-  }, [open, onClose]);
+  }, [open]);
 
   const { selectedType, name, email, brief } = draft;
 
@@ -81,6 +80,8 @@ export function InquiryModal({
           className="fixed inset-0 z-50 bg-[#101114]/88 backdrop-blur-xl flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
         >
           <motion.div
+            ref={modalRef}
+            tabIndex={-1}
             initial={{ opacity: 0, y: 24, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 16, scale: 0.98 }}
@@ -120,16 +121,24 @@ export function InquiryModal({
 
               {/* Scope selector */}
               <div className="space-y-2.5">
-                <label className="block font-mono text-xs uppercase tracking-[0.16em] text-[#C7A96B]">
+                <span
+                  id="engagement-area-label"
+                  className="block font-mono text-xs uppercase tracking-[0.16em] text-[#C7A96B]"
+                >
                   Engagement Area
-                </label>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                </span>
+                <div
+                  role="group"
+                  aria-labelledby="engagement-area-label"
+                  className="grid grid-cols-1 sm:grid-cols-2 gap-2.5"
+                >
                   {PROJECT_TYPES.map((type) => {
                     const active = selectedType === type;
                     return (
                       <button
                         key={type}
                         type="button"
+                        aria-pressed={active}
                         onClick={() =>
                           onChangeDraft((prev) => ({ ...prev, selectedType: type }))
                         }
@@ -162,7 +171,7 @@ export function InquiryModal({
                       onChangeDraft((prev) => ({ ...prev, name: e.target.value }))
                     }
                     placeholder="Alex Rivera"
-                    className="w-full min-h-[44px] px-4 py-3 bg-[#101114] border border-[#C7A96B]/20 text-sm text-[#F4F2ED] placeholder:text-[#A7A7A5]/65 focus:outline-none focus:border-[#C7A96B]"
+                    className="w-full min-h-[44px] px-4 py-3 bg-[#101114] border border-[#C7A96B]/20 text-sm text-[#F4F2ED] placeholder:text-[#A7A7A5]/85 focus:border-[#C7A96B]"
                   />
                 </div>
                 <div className="space-y-2">
@@ -180,7 +189,7 @@ export function InquiryModal({
                       onChangeDraft((prev) => ({ ...prev, email: e.target.value }))
                     }
                     placeholder="alex@company.com"
-                    className="w-full min-h-[44px] px-4 py-3 bg-[#101114] border border-[#C7A96B]/20 text-sm text-[#F4F2ED] placeholder:text-[#A7A7A5]/65 focus:outline-none focus:border-[#C7A96B]"
+                    className="w-full min-h-[44px] px-4 py-3 bg-[#101114] border border-[#C7A96B]/20 text-sm text-[#F4F2ED] placeholder:text-[#A7A7A5]/85 focus:border-[#C7A96B]"
                   />
                 </div>
               </div>
@@ -200,7 +209,7 @@ export function InquiryModal({
                     onChangeDraft((prev) => ({ ...prev, brief: e.target.value }))
                   }
                   placeholder="Outline your workflows, goals, or technical requirements..."
-                  className="w-full px-4 py-3 bg-[#101114] border border-[#C7A96B]/20 text-sm text-[#F4F2ED] placeholder:text-[#A7A7A5]/65 focus:outline-none focus:border-[#C7A96B] resize-none"
+                  className="w-full px-4 py-3 bg-[#101114] border border-[#C7A96B]/20 text-sm text-[#F4F2ED] placeholder:text-[#A7A7A5]/85 focus:border-[#C7A96B] resize-none"
                 />
               </div>
 

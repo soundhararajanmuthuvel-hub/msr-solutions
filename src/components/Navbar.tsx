@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
 import { lockBackgroundScroll, unlockBackgroundScroll } from '../utils/scrollLock';
+import { useFocusTrap } from '../utils/useFocusTrap';
 
 interface NavbarProps {
   onOpenInquiry: () => void;
@@ -18,6 +19,9 @@ const NAV_LINKS = [
 export function Navbar({ onOpenInquiry }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const mobileDrawerRef = useRef<HTMLDivElement | null>(null);
+
+  useFocusTrap(mobileOpen, mobileDrawerRef, () => setMobileOpen(false));
 
   useEffect(() => {
     const onScroll = () => {
@@ -66,7 +70,6 @@ export function Navbar({ onOpenInquiry }: NavbarProps) {
           <a
             href="#hero"
             aria-label="MSR SOLUTIONS Home"
-            className="focus:outline-none focus-visible:ring-1 focus-visible:ring-[#C7A96B]"
           >
             <BrandLogo />
           </a>
@@ -104,6 +107,7 @@ export function Navbar({ onOpenInquiry }: NavbarProps) {
             type="button"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
+            aria-controls="mobile-navigation-drawer"
             onClick={() => setMobileOpen((prev) => !prev)}
             className="md:hidden min-w-[44px] min-h-[44px] flex items-center justify-center text-[#F4F2ED] border border-[#C7A96B]/25 bg-[#17181B]/80"
           >
@@ -115,6 +119,12 @@ export function Navbar({ onOpenInquiry }: NavbarProps) {
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
+            id="mobile-navigation-drawer"
+            ref={mobileDrawerRef}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Mobile navigation"
+            tabIndex={-1}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}

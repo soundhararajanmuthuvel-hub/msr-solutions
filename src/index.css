@@ -49,6 +49,16 @@
   .font-mono {
     font-family: var(--font-mono);
   }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid #E6D5A7;
+    outline-offset: 2px;
+  }
 }
 
 /* Subtle luxury scrollbar */

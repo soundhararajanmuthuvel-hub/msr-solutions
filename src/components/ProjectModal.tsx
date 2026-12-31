@@ -1,9 +1,10 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, X } from 'lucide-react';
 import type { ProjectItem } from '../data/portfolio';
 import { ProjectSchematic } from './ProjectSchematic';
 import { lockBackgroundScroll, unlockBackgroundScroll } from '../utils/scrollLock';
+import { useFocusTrap } from '../utils/useFocusTrap';
 
 interface ProjectModalProps {
   project: ProjectItem | null;
@@ -16,18 +17,17 @@ export function ProjectModal({
   onClose,
   onStartSimilar,
 }: ProjectModalProps) {
+  const modalRef = useRef<HTMLDivElement | null>(null);
+
+  useFocusTrap(Boolean(project), modalRef, onClose);
+
   useEffect(() => {
     if (!project) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
     lockBackgroundScroll();
-    window.addEventListener('keydown', onKeyDown);
     return () => {
       unlockBackgroundScroll();
-      window.removeEventListener('keydown', onKeyDown);
     };
-  }, [project, onClose]);
+  }, [project]);
 
   return (
     <AnimatePresence>
@@ -44,6 +44,8 @@ export function ProjectModal({
           className="fixed inset-0 z-50 bg-[#101114]/88 backdrop-blur-xl flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
         >
           <motion.div
+            ref={modalRef}
+            tabIndex={-1}
             initial={{ opacity: 0, y: 24, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 16, scale: 0.98 }}
