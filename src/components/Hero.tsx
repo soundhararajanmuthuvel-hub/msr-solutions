@@ -1,5 +1,4 @@
 import { useRef } from 'react';
-import { m } from 'framer-motion';
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { BlackGlassSculpture } from './BlackGlassSculpture';
 
@@ -30,57 +29,34 @@ export function Hero({ onOpenInquiry }: HeroProps) {
 
       {/* Main Hero Grid */}
       <div className="relative z-10 max-w-7xl w-full mx-auto px-6 md:px-10 my-auto grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
-        {/* Left Editorial Typography */}
+        {/* Left Editorial Typography — painted immediately for fast LCP */}
         <div className="lg:col-span-7 space-y-6 md:space-y-8">
-          <m.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className="flex items-center gap-3"
-          >
+          <div className="flex items-center gap-3">
             <span className="h-[1px] w-8 bg-[#C7A96B]" />
             <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#C7A96B]">
               MSR SOLUTIONS — DIGITAL ENGINEERING STUDIO
             </span>
-          </m.div>
+          </div>
 
           <h1 className="font-display text-[clamp(2.75rem,7.2vw,6.15rem)] font-bold leading-[0.94] tracking-[-0.03em] text-[#F4F2ED]">
             {HEADLINE_LINES.map((line, index) => (
-              <span key={line} className="block overflow-hidden pb-1">
-                <m.span
-                  className={`block ${
-                    index === 2 ? 'text-[#E6D5A7]' : 'text-[#F4F2ED]'
-                  }`}
-                  initial={{ y: '105%', opacity: 0 }}
-                  animate={{ y: '0%', opacity: 1 }}
-                  transition={{
-                    duration: 0.75,
-                    delay: 0.14 + index * 0.11,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
-                >
-                  {line}
-                </m.span>
+              <span
+                key={line}
+                className={`block ${
+                  index === 2 ? 'text-[#E6D5A7]' : 'text-[#F4F2ED]'
+                }`}
+              >
+                {line}
               </span>
             ))}
           </h1>
 
-          <m.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
-            className="max-w-xl text-base md:text-lg leading-relaxed text-[#A7A7A5] font-normal"
-          >
+          <p className="max-w-xl text-base md:text-lg leading-relaxed text-[#A7A7A5] font-normal">
             I’m MSR — a full-stack developer building thoughtful websites,
             practical software and connected business systems.
-          </m.p>
+          </p>
 
-          <m.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.62, ease: [0.22, 1, 0.36, 1] }}
-            className="flex flex-col min-[480px]:flex-row min-[480px]:flex-wrap items-stretch min-[480px]:items-center gap-3.5 pt-2"
-          >
+          <div className="flex flex-col min-[480px]:flex-row min-[480px]:flex-wrap items-stretch min-[480px]:items-center gap-3.5 pt-2">
             <a
               id="hero-explore-work-btn"
               href="#work"
@@ -98,27 +74,17 @@ export function Hero({ onOpenInquiry }: HeroProps) {
             >
               <span>Start a Conversation</span>
             </button>
-          </m.div>
+          </div>
         </div>
 
         {/* Right 3D Black-Glass Object */}
-        <m.div
-          initial={{ opacity: 0, scale: 0.94 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
-          className="lg:col-span-5 relative h-[220px] sm:h-[360px] lg:h-[500px] w-full flex items-center justify-center"
-        >
+        <div className="lg:col-span-5 relative h-[220px] sm:h-[360px] lg:h-[500px] w-full flex items-center justify-center">
           <BlackGlassSculpture triggerRef={heroRef} />
-        </m.div>
+        </div>
       </div>
 
       {/* Bottom Hero Bar & Scroll Indicator */}
-      <m.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.8, delay: 0.85 }}
-        className="relative z-10 max-w-7xl w-full mx-auto px-6 md:px-10 pt-6 md:pt-8 flex items-center justify-between gap-4 border-t border-[#C7A96B]/12"
-      >
+      <div className="relative z-10 max-w-7xl w-full mx-auto px-6 md:px-10 pt-6 md:pt-8 flex items-center justify-between gap-4 border-t border-[#C7A96B]/12">
         <p className="text-xs sm:text-sm text-[#A7A7A5]">
           Full-Stack · SaaS &amp; ERP · Digital Systems
         </p>
@@ -130,10 +96,10 @@ export function Hero({ onOpenInquiry }: HeroProps) {
         >
           <span>Scroll</span>
           <span className="w-9 h-9 border border-[#C7A96B]/30 flex items-center justify-center group-hover:border-[#C7A96B] transition-colors">
-            <ArrowDown className="w-3.5 h-3.5 text-[#C7A96B] animate-bounce" />
+            <ArrowDown className="w-3.5 h-3.5 text-[#C7A96B]" />
           </span>
         </a>
-      </m.div>
+      </div>
     </section>
   );
 }
