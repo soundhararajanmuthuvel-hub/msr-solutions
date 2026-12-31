@@ -1,32 +1,47 @@
-# React + TypeScript + Vite
+# MSR SOLUTIONS — Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Personal portfolio and digital engineering studio website for **Soundhararajan Muthuvel (MSR)** — Full-Stack Developer, SaaS & ERP Builder, and Digital Solutions Developer.
 
-Currently, two official plugins are available:
+Live URL: [https://msr-solutions.vercel.app/](https://msr-solutions.vercel.app/)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Tech Stack
 
-## React Compiler
+- **Framework:** React 19 + TypeScript + Vite
+- **Styling:** Tailwind CSS v4
+- **Motion & Scroll:** Framer Motion + GSAP (`ScrollTrigger`)
+- **Icons:** Lucide React
+- **Linting:** Oxlint
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Project Structure
 
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```text
+├── public/
+│   ├── favicon.svg
+│   ├── og-image.png          # 1200x630 Open Graph banner
+│   └── images/
+│       └── msr-portrait.webp # Optimized studio portrait
+├── src/
+│   ├── components/           # Section components, 3D canvas, schematics, lazy-loaded modals
+│   ├── data/portfolio.ts     # Brand metadata, projects, capabilities, and process data
+│   ├── utils/                # Focus trap hook & background scroll lock helper
+│   ├── App.tsx
+│   ├── index.css
+│   └── main.tsx
+└── index.html                # SEO, canonical, and Open Graph metadata
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Scripts
+
+```bash
+npm install      # Install dependencies
+npm run dev      # Start local Vite dev server
+npm run lint     # Run Oxlint checks
+npm run build    # Type-check and build production bundle
+npm run preview  # Preview production build locally
+```
+
+## Contact
+
+- **Email:** [soundhararajanmuthuvel@gmail.com](mailto:soundhararajanmuthuvel@gmail.com)
+- **WhatsApp:** [+91 94894 17493](https://wa.me/919489417493)
+- **GitHub:** [github.com/soundhararajanmuthuvel-hub](https://github.com/soundhararajanmuthuvel-hub)
