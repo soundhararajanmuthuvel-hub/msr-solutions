@@ -201,6 +201,12 @@ export const PROCESS_STEPS: ProcessStep[] = [
   },
 ];
 
+export const ROLE_TAGS = [
+  'Full-Stack Developer',
+  'SaaS & ERP Builder',
+  'Digital Solutions Developer',
+];
+
 export const TECHNICAL_INTERESTS = [
   'Full-Stack Architecture',
   'SaaS & ERP Systems',

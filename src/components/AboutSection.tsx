@@ -1,7 +1,7 @@
 import { m } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { GitHubIcon } from './GitHubIcon';
-import { BRAND_INFO, TECHNICAL_INTERESTS } from '../data/portfolio';
+import { BRAND_INFO, ROLE_TAGS, TECHNICAL_INTERESTS } from '../data/portfolio';
 
 export function AboutSection() {
   return (
@@ -11,7 +11,7 @@ export function AboutSection() {
     >
       <div className="max-w-7xl mx-auto px-6 md:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          {/* Left Portrait Frame */}
+          {/* Left Transparent Portrait Frame */}
           <m.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -19,7 +19,7 @@ export function AboutSection() {
             transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-5"
           >
-            <div className="relative p-3 bg-[#17181B] gold-border-subtle">
+            <div className="relative p-3 border border-[#C7A96B]/20">
               {/* Architectural corner ticks */}
               <span
                 aria-hidden="true"
@@ -30,7 +30,13 @@ export function AboutSection() {
                 className="absolute -bottom-px -right-px w-4 h-4 border-b border-r border-[#E6D5A7]"
               />
 
-              <div className="relative aspect-square overflow-hidden bg-[#101114]">
+              <div
+                className="relative aspect-square overflow-hidden"
+                style={{
+                  backgroundImage:
+                    'radial-gradient(circle at 55% 42%, rgba(199, 169, 107, 0.14), rgba(16, 17, 20, 0) 68%)',
+                }}
+              >
                 <img
                   src="/images/msr-portrait.webp"
                   alt="Soundhararajan Muthuvel — Founder of MSR SOLUTIONS"
@@ -42,7 +48,7 @@ export function AboutSection() {
                 />
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-[#101114]/65 via-transparent to-transparent"
+                  className="absolute inset-0 bg-gradient-to-t from-[#101114]/75 via-transparent to-transparent"
                 />
                 <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-2">
                   <span className="text-xs font-medium text-[#E6D5A7]">
@@ -52,6 +58,18 @@ export function AboutSection() {
                     Founder
                   </span>
                 </div>
+              </div>
+
+              {/* Role Tags */}
+              <div className="pt-3 flex flex-wrap gap-2">
+                {ROLE_TAGS.map((role) => (
+                  <span
+                    key={role}
+                    className="px-3 py-1.5 bg-[#17181B] border border-[#C7A96B]/25 text-xs font-medium text-[#E6D5A7]"
+                  >
+                    {role}
+                  </span>
+                ))}
               </div>
             </div>
           </m.div>
