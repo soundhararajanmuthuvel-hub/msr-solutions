@@ -16,9 +16,10 @@ Live URL: [https://msr-solutions.vercel.app/](https://msr-solutions.vercel.app/)
 
 ```text
 ├── public/
-│   ├── favicon.svg
+│   ├── favicon.png           # App & browser icon
 │   ├── og-image.png          # 1200x630 Open Graph banner
 │   └── images/
+│       ├── msr-logo.webp     # Brand logo
 │       └── msr-portrait.webp # Optimized studio portrait
 ├── src/
 │   ├── components/           # Section components, 3D canvas, schematics, lazy-loaded modals
