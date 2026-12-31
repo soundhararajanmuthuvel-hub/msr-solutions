@@ -32,6 +32,10 @@ export const BRAND_INFO = {
   positioning: 'Full-Stack Developer | SaaS & ERP Builder | Digital Solutions Developer',
   githubUrl: 'https://github.com/soundhararajanmuthuvel-hub',
   githubHandle: 'soundhararajanmuthuvel-hub',
+  email: 'soundhararajanmuthuvel@gmail.com',
+  whatsappNumber: '919489417493',
+  whatsappDisplay: '+91 94894 17493',
+  siteUrl: 'https://msr-solutions.vercel.app',
   year: 2026,
 };
 
