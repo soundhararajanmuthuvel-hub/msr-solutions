@@ -385,14 +385,35 @@ export function BlackGlassSculpture({ triggerRef }: BlackGlassSculptureProps) {
     };
     document.addEventListener('visibilitychange', onVisibilityChange);
 
-    // Draw initial frame immediately; start rAF loop only if animated
+    // Draw initial frame immediately; defer continuous rAF loop until idle to protect TBT
     renderFrame(0.016);
+    let idleHandle: number | null = null;
+    const startLoop = () => {
+      idleHandle = null;
+      if (isMounted && shouldAnimate() && !rafId) {
+        lastTime = performance.now();
+        lastRenderTime = lastTime;
+        rafId = requestAnimationFrame(tick);
+      }
+    };
+
     if (shouldAnimate()) {
-      rafId = requestAnimationFrame(tick);
+      if (typeof window.requestIdleCallback === 'function') {
+        idleHandle = window.requestIdleCallback(startLoop, { timeout: 250 });
+      } else {
+        idleHandle = globalThis.setTimeout(startLoop, 120);
+      }
     }
 
     return () => {
       isMounted = false;
+      if (idleHandle !== null) {
+        if (typeof window.cancelIdleCallback === 'function') {
+          window.cancelIdleCallback(idleHandle);
+        } else {
+          globalThis.clearTimeout(idleHandle);
+        }
+      }
       cancelAnimationFrame(rafId);
       resizeObserver.disconnect();
       intersectionObserver.disconnect();

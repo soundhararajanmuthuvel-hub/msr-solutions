@@ -40,8 +40,16 @@ export function App() {
 
   const handleOpenInquiry = (topic = '') => {
     if (topic) {
+      const lower = topic.toLowerCase();
+      const matchedType = lower.includes('infiniknit')
+        ? PROJECT_TYPES[2]
+        : lower.includes('erp') || lower.includes('core')
+        ? PROJECT_TYPES[1]
+        : PROJECT_TYPES[0];
+
       setDraft((prev) => ({
         ...prev,
+        selectedType: matchedType,
         brief: `Interested in discussing a build similar to ${topic}.`,
       }));
     }
