@@ -62,7 +62,7 @@ export function Navbar({ onOpenInquiry }: NavbarProps) {
       <header
         className={`fixed top-0 left-0 right-0 z-40 transition-all duration-500 ${
           scrolled
-            ? 'bg-[#101114]/88 backdrop-blur-xl border-b border-[#C7A96B]/15 py-4'
+            ? 'bg-[#101114]/95 md:bg-[#101114]/88 md:backdrop-blur-xl border-b border-[#C7A96B]/15 py-4'
             : 'bg-transparent py-6'
         }`}
       >
@@ -110,7 +110,7 @@ export function Navbar({ onOpenInquiry }: NavbarProps) {
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation-drawer"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="md:hidden min-w-[44px] min-h-[44px] flex items-center justify-center text-[#F4F2ED] border border-[#C7A96B]/25 bg-[#17181B]/80"
+            className="md:hidden min-w-[44px] min-h-[44px] flex items-center justify-center text-[#F4F2ED] border border-[#C7A96B]/25 bg-[#17181B]/95"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -130,7 +130,7 @@ export function Navbar({ onOpenInquiry }: NavbarProps) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="fixed inset-0 z-30 bg-[#101114]/98 backdrop-blur-2xl md:hidden flex flex-col justify-between px-6 pt-28 pb-10"
+            className="fixed inset-0 z-30 bg-[#101114] md:hidden flex flex-col justify-between px-6 pt-28 pb-10"
           >
             <nav aria-label="Mobile Navigation" className="flex flex-col gap-4">
               {NAV_LINKS.map((link, idx) => (

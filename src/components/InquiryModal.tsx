@@ -77,7 +77,7 @@ export function InquiryModal({
           exit={{ opacity: 0 }}
           transition={{ duration: 0.25 }}
           onClick={onClose}
-          className="fixed inset-0 z-50 bg-[#101114]/88 backdrop-blur-xl flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
+          className="fixed inset-0 z-50 bg-[#101114]/94 md:bg-[#101114]/88 md:backdrop-blur-xl flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
         >
           <m.div
             ref={modalRef}

@@ -13,10 +13,14 @@ export function ContactSection({ onOpenInquiry }: ContactSectionProps) {
       id="contact"
       className="relative bg-[#101114] py-28 md:py-40 border-t border-[#C7A96B]/12 overflow-hidden"
     >
-      {/* Subtle gold ambient lighting */}
+      {/* Subtle gold ambient lighting (radial gradient, no blur filter) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[680px] h-[420px] rounded-full bg-[#C7A96B]/[0.07] blur-[150px]"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          backgroundImage:
+            'radial-gradient(580px 360px at 50% 50%, rgba(199, 169, 107, 0.09), transparent 70%)',
+        }}
       />
 
       <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-10">

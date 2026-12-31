@@ -18,14 +18,15 @@ export function Hero({ onOpenInquiry }: HeroProps) {
       ref={heroRef}
       className="relative min-h-screen w-full flex flex-col justify-between overflow-hidden bg-[#101114] pt-24 pb-8 md:pt-32 md:pb-12"
     >
-      {/* Subtle architectural ambient lighting */}
+      {/* Subtle architectural ambient lighting (radial gradients, no blur filter) */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 overflow-hidden"
-      >
-        <div className="absolute -top-40 right-[-10%] w-[620px] h-[620px] rounded-full bg-[#C7A96B]/[0.06] blur-[140px]" />
-        <div className="absolute bottom-[-20%] left-[-10%] w-[480px] h-[480px] rounded-full bg-[#292A2D]/40 blur-[130px]" />
-      </div>
+        style={{
+          backgroundImage:
+            'radial-gradient(620px circle at 92% 8%, rgba(199, 169, 107, 0.08), transparent 65%), radial-gradient(520px circle at 6% 96%, rgba(41, 42, 45, 0.42), transparent 65%)',
+        }}
+      />
 
       {/* Main Hero Grid */}
       <div className="relative z-10 max-w-7xl w-full mx-auto px-6 md:px-10 my-auto grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
