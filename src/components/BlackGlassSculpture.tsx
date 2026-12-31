@@ -323,11 +323,28 @@ export function BlackGlassSculpture({ triggerRef }: BlackGlassSculptureProps) {
     };
 
     let rafId = 0;
+    let inViewport = true;
+    let tabVisible = !document.hidden;
+
+    const shouldAnimate = () => !prefersReducedMotion && inViewport && tabVisible;
+
     const tick = () => {
+      rafId = 0;
       state.time += 0.012;
       renderFrame();
-      if (!prefersReducedMotion) {
+      if (shouldAnimate()) {
         rafId = requestAnimationFrame(tick);
+      }
+    };
+
+    const syncAnimationState = () => {
+      if (shouldAnimate()) {
+        if (!rafId) {
+          rafId = requestAnimationFrame(tick);
+        }
+      } else if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
       }
     };
 
@@ -337,12 +354,29 @@ export function BlackGlassSculpture({ triggerRef }: BlackGlassSculptureProps) {
     });
     resizeObserver.observe(canvas);
 
+    const intersectionObserver = new IntersectionObserver(
+      (entries) => {
+        inViewport = entries[0]?.isIntersecting ?? true;
+        syncAnimationState();
+      },
+      { threshold: 0.05 }
+    );
+    intersectionObserver.observe(canvas);
+
+    const onVisibilityChange = () => {
+      tabVisible = !document.hidden;
+      syncAnimationState();
+    };
+    document.addEventListener('visibilitychange', onVisibilityChange);
+
     tick();
 
     return () => {
       isMounted = false;
       cancelAnimationFrame(rafId);
       resizeObserver.disconnect();
+      intersectionObserver.disconnect();
+      document.removeEventListener('visibilitychange', onVisibilityChange);
       window.removeEventListener('pointermove', onPointerMove);
       if (st) st.kill();
     };

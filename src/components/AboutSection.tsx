@@ -2,7 +2,6 @@ import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { GitHubIcon } from './GitHubIcon';
 import { BRAND_INFO, TECHNICAL_INTERESTS } from '../data/portfolio';
-import { PORTRAIT_DATA_URI } from '../assets/portraitData';
 
 export function AboutSection() {
   return (
@@ -33,8 +32,11 @@ export function AboutSection() {
 
               <div className="relative aspect-square overflow-hidden bg-[#101114]">
                 <img
-                  src={PORTRAIT_DATA_URI}
+                  src="/images/msr-portrait.webp"
                   alt="Soundhararajan Muthuvel — Founder of MSR SOLUTIONS"
+                  width={1024}
+                  height={1024}
+                  loading="lazy"
                   className="w-full h-full object-cover object-center"
                 />
                 <div

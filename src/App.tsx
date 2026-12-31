@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
 import { PROJECT_TYPES, type InquiryDraft, type ProjectItem } from './data/portfolio';
 import { ScrollProgress } from './components/ScrollProgress';
@@ -11,8 +11,13 @@ import { AboutSection } from './components/AboutSection';
 import { ProcessSection } from './components/ProcessSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
-import { ProjectModal } from './components/ProjectModal';
-import { InquiryModal } from './components/InquiryModal';
+
+const ProjectModal = lazy(() =>
+  import('./components/ProjectModal').then((m) => ({ default: m.ProjectModal }))
+);
+const InquiryModal = lazy(() =>
+  import('./components/InquiryModal').then((m) => ({ default: m.InquiryModal }))
+);
 
 export function App() {
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(
@@ -54,18 +59,20 @@ export function App() {
 
         <Footer />
 
-        <ProjectModal
-          project={selectedProject}
-          onClose={() => setSelectedProject(null)}
-          onStartSimilar={(name) => handleOpenInquiry(name)}
-        />
+        <Suspense fallback={null}>
+          <ProjectModal
+            project={selectedProject}
+            onClose={() => setSelectedProject(null)}
+            onStartSimilar={(name) => handleOpenInquiry(name)}
+          />
 
-        <InquiryModal
-          open={inquiryOpen}
-          draft={draft}
-          onChangeDraft={setDraft}
-          onClose={() => setInquiryOpen(false)}
-        />
+          <InquiryModal
+            open={inquiryOpen}
+            draft={draft}
+            onChangeDraft={setDraft}
+            onClose={() => setInquiryOpen(false)}
+          />
+        </Suspense>
       </div>
     </MotionConfig>
   );
