@@ -34,9 +34,10 @@ export function AboutSection() {
                 <img
                   src="/images/msr-portrait.webp"
                   alt="Soundhararajan Muthuvel — Founder of MSR SOLUTIONS"
-                  width={1024}
-                  height={1024}
+                  width={768}
+                  height={768}
                   loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover object-center"
                 />
                 <div
