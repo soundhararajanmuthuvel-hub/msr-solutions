@@ -92,7 +92,7 @@ export function Navbar({ onOpenInquiry }: NavbarProps) {
               id="nav-lets-talk-btn"
               type="button"
               onClick={onOpenInquiry}
-              className="group inline-flex items-center gap-2 px-5 py-2.5 text-xs font-mono uppercase tracking-[0.14em] text-[#E6D5A7] border border-[#C7A96B]/40 bg-[#17181B]/70 hover:bg-[#C7A96B] hover:text-[#101114] hover:border-[#C7A96B] transition-all duration-300 cursor-pointer"
+              className="group min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 text-xs font-mono uppercase tracking-[0.14em] text-[#E6D5A7] border border-[#C7A96B]/40 bg-[#17181B]/70 hover:bg-[#C7A96B] hover:text-[#101114] hover:border-[#C7A96B] transition-all duration-300 cursor-pointer"
             >
               <span>Let’s Talk</span>
               <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -105,7 +105,7 @@ export function Navbar({ onOpenInquiry }: NavbarProps) {
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="md:hidden p-2 text-[#F4F2ED] border border-[#C7A96B]/25 bg-[#17181B]/80"
+            className="md:hidden min-w-[44px] min-h-[44px] flex items-center justify-center text-[#F4F2ED] border border-[#C7A96B]/25 bg-[#17181B]/80"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -121,7 +121,7 @@ export function Navbar({ onOpenInquiry }: NavbarProps) {
             transition={{ duration: 0.25 }}
             className="fixed inset-0 z-30 bg-[#101114]/98 backdrop-blur-2xl md:hidden flex flex-col justify-between px-6 pt-28 pb-10"
           >
-            <nav aria-label="Mobile Navigation" className="flex flex-col gap-6">
+            <nav aria-label="Mobile Navigation" className="flex flex-col gap-4">
               {NAV_LINKS.map((link, idx) => (
                 <motion.button
                   key={link.href}
@@ -130,7 +130,7 @@ export function Navbar({ onOpenInquiry }: NavbarProps) {
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.05 * idx, duration: 0.3 }}
                   onClick={() => handleLinkClick(link.href)}
-                  className="text-left font-display text-3xl font-medium tracking-tight text-[#F4F2ED] hover:text-[#E6D5A7] py-2 border-b border-[#C7A96B]/12 flex items-center justify-between"
+                  className="text-left font-display text-3xl font-medium tracking-tight text-[#F4F2ED] hover:text-[#E6D5A7] py-3 min-h-[48px] border-b border-[#C7A96B]/12 flex items-center justify-between"
                 >
                   <span>{link.label}</span>
                   <span className="font-mono text-xs text-[#C7A96B]">0{idx + 1}</span>
@@ -145,12 +145,12 @@ export function Navbar({ onOpenInquiry }: NavbarProps) {
                   setMobileOpen(false);
                   onOpenInquiry();
                 }}
-                className="w-full py-4 px-6 bg-[#C7A96B] text-[#101114] font-mono text-xs uppercase tracking-[0.18em] font-medium flex items-center justify-center gap-2"
+                className="w-full min-h-[48px] py-4 px-6 bg-[#C7A96B] text-[#101114] font-mono text-xs uppercase tracking-[0.16em] font-medium flex items-center justify-center gap-2"
               >
                 <span>Let’s Talk</span>
                 <ArrowUpRight className="w-4 h-4" />
               </button>
-              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#A7A7A5] text-center">
+              <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#A7A7A5] text-center">
                 MSR SOLUTIONS — Soundhararajan Muthuvel
               </p>
             </div>

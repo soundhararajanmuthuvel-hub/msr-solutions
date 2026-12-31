@@ -25,6 +25,20 @@ export interface ProcessStep {
   description: string;
 }
 
+export const PROJECT_TYPES = [
+  'Web & Full-Stack Application',
+  'SaaS / ERP / Business System',
+  'E-commerce & Automation',
+  'Architecture Consultation',
+] as const;
+
+export interface InquiryDraft {
+  selectedType: string;
+  name: string;
+  email: string;
+  brief: string;
+}
+
 export const BRAND_INFO = {
   brand: 'MSR SOLUTIONS',
   founder: 'Soundhararajan Muthuvel',

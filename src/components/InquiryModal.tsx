@@ -2,22 +2,8 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Check, Copy, Mail, MessageCircle, X } from 'lucide-react';
 import { GitHubIcon } from './GitHubIcon';
-import { BRAND_INFO } from '../data/portfolio';
+import { BRAND_INFO, PROJECT_TYPES, type InquiryDraft } from '../data/portfolio';
 import { lockBackgroundScroll, unlockBackgroundScroll } from '../utils/scrollLock';
-
-export const PROJECT_TYPES = [
-  'Web & Full-Stack Application',
-  'SaaS / ERP / Business System',
-  'E-commerce & Automation',
-  'Architecture Consultation',
-];
-
-export interface InquiryDraft {
-  selectedType: string;
-  name: string;
-  email: string;
-  brief: string;
-}
 
 interface InquiryModalProps {
   open: boolean;
@@ -112,7 +98,7 @@ export function InquiryModal({
                 type="button"
                 aria-label="Close inquiry dialog"
                 onClick={onClose}
-                className="p-2 text-[#A7A7A5] hover:text-[#F4F2ED] border border-[#C7A96B]/20 hover:border-[#C7A96B]/60 transition-colors cursor-pointer"
+                className="min-w-[44px] min-h-[44px] flex items-center justify-center text-[#A7A7A5] hover:text-[#F4F2ED] border border-[#C7A96B]/20 hover:border-[#C7A96B]/60 transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -147,7 +133,7 @@ export function InquiryModal({
                         onClick={() =>
                           onChangeDraft((prev) => ({ ...prev, selectedType: type }))
                         }
-                        className={`text-left px-3.5 py-2.5 text-xs font-mono border transition-colors cursor-pointer ${
+                        className={`text-left min-h-[44px] px-3.5 py-2.5 text-xs font-mono border transition-colors cursor-pointer ${
                           active
                             ? 'bg-[#C7A96B]/15 border-[#C7A96B] text-[#E6D5A7]'
                             : 'bg-[#202226] border-[#C7A96B]/15 text-[#A7A7A5] hover:border-[#C7A96B]/40 hover:text-[#F4F2ED]'
@@ -176,7 +162,7 @@ export function InquiryModal({
                       onChangeDraft((prev) => ({ ...prev, name: e.target.value }))
                     }
                     placeholder="Alex Rivera"
-                    className="w-full px-4 py-3 bg-[#101114] border border-[#C7A96B]/20 text-sm text-[#F4F2ED] placeholder:text-[#A7A7A5]/65 focus:outline-none focus:border-[#C7A96B]"
+                    className="w-full min-h-[44px] px-4 py-3 bg-[#101114] border border-[#C7A96B]/20 text-sm text-[#F4F2ED] placeholder:text-[#A7A7A5]/65 focus:outline-none focus:border-[#C7A96B]"
                   />
                 </div>
                 <div className="space-y-2">
@@ -194,7 +180,7 @@ export function InquiryModal({
                       onChangeDraft((prev) => ({ ...prev, email: e.target.value }))
                     }
                     placeholder="alex@company.com"
-                    className="w-full px-4 py-3 bg-[#101114] border border-[#C7A96B]/20 text-sm text-[#F4F2ED] placeholder:text-[#A7A7A5]/65 focus:outline-none focus:border-[#C7A96B]"
+                    className="w-full min-h-[44px] px-4 py-3 bg-[#101114] border border-[#C7A96B]/20 text-sm text-[#F4F2ED] placeholder:text-[#A7A7A5]/65 focus:outline-none focus:border-[#C7A96B]"
                   />
                 </div>
               </div>
@@ -229,7 +215,7 @@ export function InquiryModal({
                     href={whatsappHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 px-5 py-3 bg-[#C7A96B] text-[#101114] font-mono text-xs uppercase tracking-[0.14em] font-medium hover:bg-[#E6D5A7] transition-colors"
+                    className="min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-3 bg-[#C7A96B] text-[#101114] font-mono text-xs uppercase tracking-[0.14em] font-medium hover:bg-[#E6D5A7] transition-colors"
                   >
                     <MessageCircle className="w-4 h-4" />
                     <span>Send on WhatsApp</span>
@@ -238,7 +224,7 @@ export function InquiryModal({
                   <a
                     id="inquiry-email-btn"
                     href={mailtoHref}
-                    className="inline-flex items-center justify-center gap-2 px-5 py-3 border border-[#C7A96B]/40 bg-[#202226] text-[#F4F2ED] font-mono text-xs uppercase tracking-[0.14em] hover:border-[#C7A96B] hover:text-[#E6D5A7] transition-colors"
+                    className="min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-3 border border-[#C7A96B]/40 bg-[#202226] text-[#F4F2ED] font-mono text-xs uppercase tracking-[0.14em] hover:border-[#C7A96B] hover:text-[#E6D5A7] transition-colors"
                   >
                     <Mail className="w-4 h-4 text-[#C7A96B]" />
                     <span>Send by email</span>
@@ -248,7 +234,7 @@ export function InquiryModal({
                     id="inquiry-copy-btn"
                     type="button"
                     onClick={handleCopyBrief}
-                    className="inline-flex items-center justify-center gap-2 px-4 py-3 border border-[#C7A96B]/25 bg-[#101114] text-[#A7A7A5] font-mono text-xs uppercase tracking-[0.14em] hover:border-[#C7A96B] hover:text-[#F4F2ED] transition-colors cursor-pointer"
+                    className="min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-3 border border-[#C7A96B]/25 bg-[#101114] text-[#A7A7A5] font-mono text-xs uppercase tracking-[0.14em] hover:border-[#C7A96B] hover:text-[#F4F2ED] transition-colors cursor-pointer"
                   >
                     {copied ? (
                       <>

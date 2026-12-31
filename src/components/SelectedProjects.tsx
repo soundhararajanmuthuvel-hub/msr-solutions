@@ -63,11 +63,11 @@ export function SelectedProjects({ onSelectProject }: SelectedProjectsProps) {
                 <div className="p-7 md:p-9 space-y-5">
                   <div className="space-y-2">
                     <div className="flex items-center justify-between gap-3">
-                      <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#C7A96B]">
+                      <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#C7A96B]">
                         {project.category}
                       </p>
-                      <span className="font-mono text-[10px] tracking-[0.2em] text-[#A7A7A5]">
-                        PROJECT {project.index}
+                      <span className="font-mono text-xs tracking-[0.14em] text-[#A7A7A5] shrink-0">
+                        {project.index}
                       </span>
                     </div>
                     <h3 className="font-display text-2xl md:text-3xl font-semibold tracking-[-0.02em] text-[#F4F2ED] group-hover:text-[#E6D5A7] transition-colors duration-300">
@@ -84,7 +84,7 @@ export function SelectedProjects({ onSelectProject }: SelectedProjectsProps) {
                     {project.stack.map((tech) => (
                       <span
                         key={tech}
-                        className="px-2.5 py-1 bg-[#17181B] border border-[#C7A96B]/15 font-mono text-[11px] text-[#A7A7A5] tracking-wide"
+                        className="px-2.5 py-1 bg-[#17181B] border border-[#C7A96B]/15 font-mono text-xs text-[#A7A7A5]"
                       >
                         {tech}
                       </span>
@@ -95,15 +95,15 @@ export function SelectedProjects({ onSelectProject }: SelectedProjectsProps) {
 
               {/* Card Footer / Explore Project Interaction */}
               <div className="px-7 md:px-9 pb-7 md:pb-8 pt-2">
-                <div className="gold-hairline mb-5 opacity-60" />
+                <div className="gold-hairline mb-4 opacity-60" />
                 <button
                   id={`explore-${project.id}`}
                   type="button"
                   onClick={() => onSelectProject(project)}
-                  className="w-full flex items-center justify-between text-left font-mono text-xs uppercase tracking-[0.18em] text-[#E6D5A7] hover:text-[#F4F2ED] transition-colors cursor-pointer"
+                  className="w-full min-h-[44px] flex items-center justify-between text-left font-mono text-xs uppercase tracking-[0.14em] text-[#E6D5A7] hover:text-[#F4F2ED] transition-colors cursor-pointer"
                 >
                   <span>Explore project</span>
-                  <span className="w-8 h-8 border border-[#C7A96B]/30 flex items-center justify-center group-hover:bg-[#C7A96B] group-hover:border-[#C7A96B] group-hover:text-[#101114] transition-all duration-300">
+                  <span className="w-11 h-11 border border-[#C7A96B]/30 flex items-center justify-center group-hover:bg-[#C7A96B] group-hover:border-[#C7A96B] group-hover:text-[#101114] transition-all duration-300">
                     <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </span>
                 </button>

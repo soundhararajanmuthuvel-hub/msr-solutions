@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { MotionConfig } from 'framer-motion';
-import type { ProjectItem } from './data/portfolio';
+import { PROJECT_TYPES, type InquiryDraft, type ProjectItem } from './data/portfolio';
 import { ScrollProgress } from './components/ScrollProgress';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
@@ -12,7 +12,7 @@ import { ProcessSection } from './components/ProcessSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { ProjectModal } from './components/ProjectModal';
-import { InquiryModal, PROJECT_TYPES, type InquiryDraft } from './components/InquiryModal';
+import { InquiryModal } from './components/InquiryModal';
 
 export function App() {
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(

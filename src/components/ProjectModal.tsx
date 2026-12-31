@@ -68,7 +68,7 @@ export function ProjectModal({
                 type="button"
                 aria-label="Close project details"
                 onClick={onClose}
-                className="p-2 text-[#A7A7A5] hover:text-[#F4F2ED] border border-[#C7A96B]/20 hover:border-[#C7A96B]/60 transition-colors cursor-pointer"
+                className="min-w-[44px] min-h-[44px] flex items-center justify-center text-[#A7A7A5] hover:text-[#F4F2ED] border border-[#C7A96B]/20 hover:border-[#C7A96B]/60 transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -95,7 +95,7 @@ export function ProjectModal({
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
                 <div className="p-5 bg-[#202226] border border-[#C7A96B]/15 space-y-3">
-                  <h4 className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#C7A96B]">
+                  <h4 className="font-mono text-xs uppercase tracking-[0.22em] text-[#C7A96B]">
                     Core System Modules
                   </h4>
                   <ul className="space-y-2.5">
@@ -113,7 +113,7 @@ export function ProjectModal({
 
                 <div className="p-5 bg-[#202226] border border-[#C7A96B]/15 space-y-4">
                   <div className="space-y-2">
-                    <h4 className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#C7A96B]">
+                    <h4 className="font-mono text-xs uppercase tracking-[0.22em] text-[#C7A96B]">
                       Engineering Focus
                     </h4>
                     <p className="text-sm leading-relaxed text-[#A7A7A5]">
@@ -122,14 +122,14 @@ export function ProjectModal({
                   </div>
 
                   <div className="space-y-2 pt-1">
-                    <h4 className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#C7A96B]">
+                    <h4 className="font-mono text-xs uppercase tracking-[0.22em] text-[#C7A96B]">
                       Technology Stack
                     </h4>
                     <div className="flex flex-wrap gap-2">
                       {project.stack.map((tech) => (
                         <span
                           key={tech}
-                          className="px-2.5 py-1 bg-[#17181B] border border-[#C7A96B]/20 font-mono text-[11px] text-[#E6D5A7]"
+                          className="px-2.5 py-1 bg-[#17181B] border border-[#C7A96B]/20 font-mono text-xs text-[#E6D5A7]"
                         >
                           {tech}
                         </span>
@@ -140,7 +140,7 @@ export function ProjectModal({
               </div>
 
               <div className="pt-2 flex flex-wrap items-center justify-between gap-4 border-t border-[#C7A96B]/15">
-                <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#A7A7A5]">
+                <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#A7A7A5]">
                   Built by MSR SOLUTIONS
                 </span>
                 <button

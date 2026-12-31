@@ -41,12 +41,12 @@ export function AboutSection() {
                   aria-hidden="true"
                   className="absolute inset-0 bg-gradient-to-t from-[#101114]/65 via-transparent to-transparent"
                 />
-                <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between">
-                  <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#E6D5A7]">
+                <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-2">
+                  <span className="font-mono text-xs uppercase tracking-[0.14em] text-[#E6D5A7]">
                     {BRAND_INFO.founder}
                   </span>
-                  <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#A7A7A5]">
-                    FOUNDER // MSR
+                  <span className="font-mono text-xs uppercase tracking-[0.14em] text-[#A7A7A5]">
+                    Founder
                   </span>
                 </div>
               </div>
@@ -62,7 +62,7 @@ export function AboutSection() {
             className="lg:col-span-7 space-y-8"
           >
             <div className="space-y-4">
-              <span className="font-mono text-xs uppercase tracking-[0.26em] text-[#C7A96B] block">
+              <span className="font-mono text-xs uppercase tracking-[0.24em] text-[#C7A96B] block">
                 03 / THE APPROACH
               </span>
               <h2 className="font-display text-4xl sm:text-5xl md:text-[3.4rem] font-bold leading-[1.06] tracking-[-0.03em] text-[#F4F2ED]">
@@ -87,7 +87,7 @@ export function AboutSection() {
 
             {/* Technical Interests */}
             <div className="pt-2 space-y-3">
-              <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#C7A96B]">
+              <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#C7A96B]">
                 Technical Focus
               </p>
               <div className="flex flex-wrap gap-2.5">
