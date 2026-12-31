@@ -3,49 +3,51 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Check, Copy, Mail, MessageCircle, X } from 'lucide-react';
 import { GitHubIcon } from './GitHubIcon';
 import { BRAND_INFO } from '../data/portfolio';
+import { lockBackgroundScroll, unlockBackgroundScroll } from '../utils/scrollLock';
 
-interface InquiryModalProps {
-  open: boolean;
-  initialTopic?: string;
-  onClose: () => void;
-}
-
-const PROJECT_TYPES = [
+export const PROJECT_TYPES = [
   'Web & Full-Stack Application',
   'SaaS / ERP / Business System',
   'E-commerce & Automation',
   'Architecture Consultation',
 ];
 
+export interface InquiryDraft {
+  selectedType: string;
+  name: string;
+  email: string;
+  brief: string;
+}
+
+interface InquiryModalProps {
+  open: boolean;
+  draft: InquiryDraft;
+  onChangeDraft: React.Dispatch<React.SetStateAction<InquiryDraft>>;
+  onClose: () => void;
+}
+
 export function InquiryModal({
   open,
-  initialTopic = '',
+  draft,
+  onChangeDraft,
   onClose,
 }: InquiryModalProps) {
-  const [selectedType, setSelectedType] = useState(PROJECT_TYPES[0]);
-  const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
-  const [brief, setBrief] = useState('');
   const [copied, setCopied] = useState(false);
-
-  useEffect(() => {
-    if (initialTopic) {
-      setBrief(`Interested in discussing a build similar to ${initialTopic}.`);
-    }
-  }, [initialTopic]);
 
   useEffect(() => {
     if (!open) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
-    document.body.style.overflow = 'hidden';
+    lockBackgroundScroll();
     window.addEventListener('keydown', onKeyDown);
     return () => {
-      document.body.style.overflow = '';
+      unlockBackgroundScroll();
       window.removeEventListener('keydown', onKeyDown);
     };
   }, [open, onClose]);
+
+  const { selectedType, name, email, brief } = draft;
 
   const buildMessageBody = () => {
     return [
@@ -142,7 +144,9 @@ export function InquiryModal({
                       <button
                         key={type}
                         type="button"
-                        onClick={() => setSelectedType(type)}
+                        onClick={() =>
+                          onChangeDraft((prev) => ({ ...prev, selectedType: type }))
+                        }
                         className={`text-left px-3.5 py-2.5 text-xs font-mono border transition-colors cursor-pointer ${
                           active
                             ? 'bg-[#C7A96B]/15 border-[#C7A96B] text-[#E6D5A7]'
@@ -168,7 +172,9 @@ export function InquiryModal({
                     id="inquiry-name"
                     type="text"
                     value={name}
-                    onChange={(e) => setName(e.target.value)}
+                    onChange={(e) =>
+                      onChangeDraft((prev) => ({ ...prev, name: e.target.value }))
+                    }
                     placeholder="Alex Rivera"
                     className="w-full px-4 py-3 bg-[#101114] border border-[#C7A96B]/20 text-sm text-[#F4F2ED] placeholder:text-[#A7A7A5]/65 focus:outline-none focus:border-[#C7A96B]"
                   />
@@ -184,7 +190,9 @@ export function InquiryModal({
                     id="inquiry-email"
                     type="email"
                     value={email}
-                    onChange={(e) => setEmail(e.target.value)}
+                    onChange={(e) =>
+                      onChangeDraft((prev) => ({ ...prev, email: e.target.value }))
+                    }
                     placeholder="alex@company.com"
                     className="w-full px-4 py-3 bg-[#101114] border border-[#C7A96B]/20 text-sm text-[#F4F2ED] placeholder:text-[#A7A7A5]/65 focus:outline-none focus:border-[#C7A96B]"
                   />
@@ -202,7 +210,9 @@ export function InquiryModal({
                   id="inquiry-brief"
                   rows={4}
                   value={brief}
-                  onChange={(e) => setBrief(e.target.value)}
+                  onChange={(e) =>
+                    onChangeDraft((prev) => ({ ...prev, brief: e.target.value }))
+                  }
                   placeholder="Outline your workflows, goals, or technical requirements..."
                   className="w-full px-4 py-3 bg-[#101114] border border-[#C7A96B]/20 text-sm text-[#F4F2ED] placeholder:text-[#A7A7A5]/65 focus:outline-none focus:border-[#C7A96B] resize-none"
                 />

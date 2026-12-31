@@ -33,13 +33,11 @@
     color: #F4F2ED;
     font-family: var(--font-sans);
     scroll-behavior: smooth;
-    overflow-x: hidden;
   }
 
   body {
     background-color: #101114;
     color: #F4F2ED;
-    overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }

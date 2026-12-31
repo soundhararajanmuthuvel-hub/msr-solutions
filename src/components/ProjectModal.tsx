@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, X } from 'lucide-react';
 import type { ProjectItem } from '../data/portfolio';
 import { ProjectSchematic } from './ProjectSchematic';
+import { lockBackgroundScroll, unlockBackgroundScroll } from '../utils/scrollLock';
 
 interface ProjectModalProps {
   project: ProjectItem | null;
@@ -20,10 +21,10 @@ export function ProjectModal({
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
-    document.body.style.overflow = 'hidden';
+    lockBackgroundScroll();
     window.addEventListener('keydown', onKeyDown);
     return () => {
-      document.body.style.overflow = '';
+      unlockBackgroundScroll();
       window.removeEventListener('keydown', onKeyDown);
     };
   }, [project, onClose]);

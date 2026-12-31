@@ -126,7 +126,9 @@ export function BlackGlassSculpture({ triggerRef }: BlackGlassSculptureProps) {
     let height = 0;
     let dpr = 1;
 
-    const resize = () => {
+    let isMounted = true;
+    const resize = (redraw = false) => {
+      if (!isMounted) return;
       const rect = canvas.getBoundingClientRect();
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       width = rect.width;
@@ -134,10 +136,10 @@ export function BlackGlassSculpture({ triggerRef }: BlackGlassSculptureProps) {
       canvas.width = Math.max(1, Math.floor(width * dpr));
       canvas.height = Math.max(1, Math.floor(height * dpr));
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (redraw && width > 0 && height > 0) {
+        renderFrame();
+      }
     };
-
-    resize();
-    window.addEventListener('resize', resize);
 
     const onPointerMove = (e: PointerEvent) => {
       if (prefersReducedMotion) return;
@@ -329,11 +331,18 @@ export function BlackGlassSculpture({ triggerRef }: BlackGlassSculptureProps) {
       }
     };
 
+    resize(false);
+    const resizeObserver = new ResizeObserver(() => {
+      resize(true);
+    });
+    resizeObserver.observe(canvas);
+
     tick();
 
     return () => {
+      isMounted = false;
       cancelAnimationFrame(rafId);
-      window.removeEventListener('resize', resize);
+      resizeObserver.disconnect();
       window.removeEventListener('pointermove', onPointerMove);
       if (st) st.kill();
     };

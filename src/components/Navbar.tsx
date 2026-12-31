@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
+import { lockBackgroundScroll, unlockBackgroundScroll } from '../utils/scrollLock';
 
 interface NavbarProps {
   onOpenInquiry: () => void;
@@ -28,22 +29,28 @@ export function Navbar({ onOpenInquiry }: NavbarProps) {
   }, []);
 
   useEffect(() => {
-    if (mobileOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
+    if (!mobileOpen) return;
+    lockBackgroundScroll();
+    const mq = window.matchMedia('(min-width: 768px)');
+    const onMediaChange = (e: MediaQueryListEvent) => {
+      if (e.matches) setMobileOpen(false);
+    };
+    mq.addEventListener('change', onMediaChange);
     return () => {
-      document.body.style.overflow = '';
+      unlockBackgroundScroll();
+      mq.removeEventListener('change', onMediaChange);
     };
   }, [mobileOpen]);
 
   const handleLinkClick = (href: string) => {
     setMobileOpen(false);
-    const el = document.querySelector(href);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
+    window.setTimeout(() => {
+      const el = document.querySelector(href);
+      if (el) {
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+      }
+    }, 60);
   };
 
   return (

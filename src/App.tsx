@@ -12,17 +12,27 @@ import { ProcessSection } from './components/ProcessSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { ProjectModal } from './components/ProjectModal';
-import { InquiryModal } from './components/InquiryModal';
+import { InquiryModal, PROJECT_TYPES, type InquiryDraft } from './components/InquiryModal';
 
 export function App() {
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(
     null
   );
   const [inquiryOpen, setInquiryOpen] = useState(false);
-  const [inquiryTopic, setInquiryTopic] = useState('');
+  const [draft, setDraft] = useState<InquiryDraft>({
+    selectedType: PROJECT_TYPES[0],
+    name: '',
+    email: '',
+    brief: '',
+  });
 
   const handleOpenInquiry = (topic = '') => {
-    setInquiryTopic(topic);
+    if (topic) {
+      setDraft((prev) => ({
+        ...prev,
+        brief: `Interested in discussing a build similar to ${topic}.`,
+      }));
+    }
     setInquiryOpen(true);
   };
 
@@ -52,7 +62,8 @@ export function App() {
 
         <InquiryModal
           open={inquiryOpen}
-          initialTopic={inquiryTopic}
+          draft={draft}
+          onChangeDraft={setDraft}
           onClose={() => setInquiryOpen(false)}
         />
       </div>

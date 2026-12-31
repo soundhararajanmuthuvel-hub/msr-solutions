@@ -109,13 +109,16 @@ export function AboutSection() {
                 href={BRAND_INFO.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-3 px-6 py-3.5 bg-[#17181B] border border-[#C7A96B]/30 hover:border-[#C7A96B] text-[#F4F2ED] transition-all duration-300"
+                className="group inline-flex max-w-full items-center gap-3 px-5 sm:px-6 py-3.5 bg-[#17181B] border border-[#C7A96B]/30 hover:border-[#C7A96B] text-[#F4F2ED] transition-all duration-300"
               >
-                <GitHubIcon className="w-4 h-4 text-[#C7A96B]" />
-                <span className="font-mono text-xs uppercase tracking-[0.16em]">
-                  github.com/{BRAND_INFO.githubHandle}
+                <GitHubIcon className="w-4 h-4 text-[#C7A96B] shrink-0" />
+                <span className="font-mono text-xs tracking-[0.08em] sm:tracking-[0.14em] break-all sm:break-normal">
+                  <span className="sm:hidden">GitHub / {BRAND_INFO.shortIdentity}</span>
+                  <span className="hidden sm:inline">
+                    github.com/{BRAND_INFO.githubHandle}
+                  </span>
                 </span>
-                <ArrowUpRight className="w-4 h-4 text-[#A7A7A5] group-hover:text-[#E6D5A7] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                <ArrowUpRight className="w-4 h-4 text-[#A7A7A5] shrink-0 group-hover:text-[#E6D5A7] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
             </div>
           </motion.div>
