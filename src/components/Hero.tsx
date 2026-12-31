@@ -83,7 +83,7 @@ export function Hero({ onOpenInquiry }: HeroProps) {
             <a
               id="hero-explore-work-btn"
               href="#work"
-              className="group w-full min-[480px]:w-auto min-h-[48px] inline-flex items-center justify-center gap-3 px-7 py-3.5 bg-[#C7A96B] text-[#101114] font-mono text-xs uppercase tracking-[0.14em] font-medium hover:bg-[#E6D5A7] transition-colors duration-300"
+              className="group w-full min-[480px]:w-auto min-h-[48px] inline-flex items-center justify-center gap-3 px-7 py-3.5 bg-[#C7A96B] text-[#101114] text-sm font-medium tracking-wide hover:bg-[#E6D5A7] transition-colors duration-300"
             >
               <span>Explore Work</span>
               <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -93,7 +93,7 @@ export function Hero({ onOpenInquiry }: HeroProps) {
               id="hero-start-project-btn"
               type="button"
               onClick={onOpenInquiry}
-              className="w-full min-[480px]:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 px-7 py-3.5 border border-[#C7A96B]/30 bg-[#17181B]/70 text-[#F4F2ED] font-mono text-xs uppercase tracking-[0.14em] hover:border-[#C7A96B] hover:text-[#E6D5A7] transition-colors duration-300 cursor-pointer"
+              className="w-full min-[480px]:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 px-7 py-3.5 border border-[#C7A96B]/30 bg-[#17181B]/70 text-[#F4F2ED] text-sm font-medium tracking-wide hover:border-[#C7A96B] hover:text-[#E6D5A7] transition-colors duration-300 cursor-pointer"
             >
               <span>Start a Conversation</span>
             </button>
@@ -107,22 +107,7 @@ export function Hero({ onOpenInquiry }: HeroProps) {
           transition={{ duration: 1, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
           className="lg:col-span-5 relative h-[220px] sm:h-[360px] lg:h-[500px] w-full flex items-center justify-center"
         >
-          <div className="relative w-full h-full">
-            <BlackGlassSculpture triggerRef={heroRef} />
-            {/* Subtle architectural frame markers */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute top-4 right-4 font-mono text-xs tracking-[0.2em] text-[#A7A7A5]/70 uppercase"
-            >
-              SYS // 001
-            </div>
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute bottom-4 left-4 font-mono text-xs tracking-[0.2em] text-[#C7A96B]/70 uppercase"
-            >
-              BLACK-GLASS MONOLITH
-            </div>
-          </div>
+          <BlackGlassSculpture triggerRef={heroRef} />
         </motion.div>
       </div>
 
@@ -133,14 +118,14 @@ export function Hero({ onOpenInquiry }: HeroProps) {
         transition={{ duration: 0.8, delay: 0.85 }}
         className="relative z-10 max-w-7xl w-full mx-auto px-6 md:px-10 pt-6 md:pt-8 flex items-center justify-between gap-4 border-t border-[#C7A96B]/12"
       >
-        <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#A7A7A5]">
+        <p className="text-xs sm:text-sm text-[#A7A7A5]">
           Full-Stack · SaaS &amp; ERP · Digital Systems
         </p>
 
         <a
           href="#studio"
           aria-label="Scroll to studio introduction"
-          className="group inline-flex items-center gap-3 min-h-[44px] font-mono text-xs uppercase tracking-[0.16em] text-[#A7A7A5] hover:text-[#E6D5A7] transition-colors shrink-0"
+          className="group inline-flex items-center gap-3 min-h-[44px] text-xs font-medium tracking-wider uppercase text-[#A7A7A5] hover:text-[#E6D5A7] transition-colors shrink-0"
         >
           <span>Scroll</span>
           <span className="w-9 h-9 border border-[#C7A96B]/30 flex items-center justify-center group-hover:border-[#C7A96B] transition-colors">

@@ -13,7 +13,7 @@ export function Footer() {
       <div className="max-w-7xl mx-auto px-6 md:px-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
         <div className="space-y-3">
           <BrandLogo />
-          <p className="font-mono text-xs tracking-[0.12em] text-[#A7A7A5]">
+          <p className="text-xs text-[#A7A7A5]">
             © {BRAND_INFO.year} {BRAND_INFO.brand}. {BRAND_INFO.founder}.
           </p>
         </div>
@@ -22,7 +22,7 @@ export function Footer() {
           <a
             id="footer-email-link"
             href={`mailto:${BRAND_INFO.email}`}
-            className="inline-flex items-center gap-2 text-xs font-mono text-[#A7A7A5] hover:text-[#E6D5A7] transition-colors py-2"
+            className="inline-flex items-center gap-2 text-xs text-[#A7A7A5] hover:text-[#E6D5A7] transition-colors py-2 min-h-[44px]"
           >
             <Mail className="w-4 h-4 text-[#C7A96B]" />
             <span>{BRAND_INFO.email}</span>
@@ -33,7 +33,7 @@ export function Footer() {
             href={`https://wa.me/${BRAND_INFO.whatsappNumber}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-xs font-mono text-[#A7A7A5] hover:text-[#E6D5A7] transition-colors py-2"
+            className="inline-flex items-center gap-2 text-xs text-[#A7A7A5] hover:text-[#E6D5A7] transition-colors py-2 min-h-[44px]"
           >
             <MessageCircle className="w-4 h-4 text-[#C7A96B]" />
             <span>WhatsApp</span>
@@ -44,7 +44,7 @@ export function Footer() {
             href={BRAND_INFO.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-[#A7A7A5] hover:text-[#E6D5A7] transition-colors py-2"
+            className="inline-flex items-center gap-2 text-xs font-medium text-[#A7A7A5] hover:text-[#E6D5A7] transition-colors py-2 min-h-[44px]"
           >
             <GitHubIcon className="w-4 h-4 text-[#C7A96B]" />
             <span>GitHub</span>
@@ -54,7 +54,7 @@ export function Footer() {
             id="footer-back-to-top"
             type="button"
             onClick={scrollToTop}
-            className="group inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] border border-[#C7A96B]/25 bg-[#17181B] font-mono text-xs uppercase tracking-[0.14em] text-[#E6D5A7] hover:border-[#C7A96B] hover:bg-[#202226] transition-colors cursor-pointer"
+            className="group inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] border border-[#C7A96B]/25 bg-[#17181B] text-xs font-medium text-[#E6D5A7] hover:border-[#C7A96B] hover:bg-[#202226] transition-colors cursor-pointer"
           >
             <span>Back to Top</span>
             <ArrowUp className="w-3.5 h-3.5 transition-transform duration-300 group-hover:-translate-y-0.5" />

@@ -42,10 +42,10 @@ export function AboutSection() {
                   className="absolute inset-0 bg-gradient-to-t from-[#101114]/65 via-transparent to-transparent"
                 />
                 <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-2">
-                  <span className="font-mono text-xs uppercase tracking-[0.14em] text-[#E6D5A7]">
+                  <span className="text-xs font-medium text-[#E6D5A7]">
                     {BRAND_INFO.founder}
                   </span>
-                  <span className="font-mono text-xs uppercase tracking-[0.14em] text-[#A7A7A5]">
+                  <span className="text-xs text-[#A7A7A5]">
                     Founder
                   </span>
                 </div>
@@ -62,7 +62,7 @@ export function AboutSection() {
             className="lg:col-span-7 space-y-8"
           >
             <div className="space-y-4">
-              <span className="font-mono text-xs uppercase tracking-[0.24em] text-[#C7A96B] block">
+              <span className="font-mono text-xs uppercase tracking-[0.22em] text-[#C7A96B] block">
                 03 / THE APPROACH
               </span>
               <h2 className="font-display text-4xl sm:text-5xl md:text-[3.4rem] font-bold leading-[1.06] tracking-[-0.03em] text-[#F4F2ED]">
@@ -87,14 +87,14 @@ export function AboutSection() {
 
             {/* Technical Interests */}
             <div className="pt-2 space-y-3">
-              <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#C7A96B]">
+              <p className="text-xs font-medium uppercase tracking-wider text-[#C7A96B]">
                 Technical Focus
               </p>
               <div className="flex flex-wrap gap-2.5">
                 {TECHNICAL_INTERESTS.map((interest) => (
                   <span
                     key={interest}
-                    className="px-3.5 py-1.5 bg-[#17181B] border border-[#C7A96B]/20 font-mono text-xs text-[#F4F2ED]/90"
+                    className="px-3.5 py-1.5 bg-[#17181B] border border-[#C7A96B]/20 text-xs text-[#F4F2ED]/90"
                   >
                     {interest}
                   </span>
@@ -109,10 +109,10 @@ export function AboutSection() {
                 href={BRAND_INFO.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex max-w-full items-center gap-3 px-5 sm:px-6 py-3.5 bg-[#17181B] border border-[#C7A96B]/30 hover:border-[#C7A96B] text-[#F4F2ED] transition-all duration-300"
+                className="group inline-flex max-w-full min-h-[44px] items-center gap-3 px-5 sm:px-6 py-3 bg-[#17181B] border border-[#C7A96B]/30 hover:border-[#C7A96B] text-[#F4F2ED] transition-all duration-300"
               >
                 <GitHubIcon className="w-4 h-4 text-[#C7A96B] shrink-0" />
-                <span className="font-mono text-xs tracking-[0.08em] sm:tracking-[0.14em] break-all sm:break-normal">
+                <span className="text-sm font-medium break-all sm:break-normal">
                   <span className="sm:hidden">GitHub / {BRAND_INFO.shortIdentity}</span>
                   <span className="hidden sm:inline">
                     github.com/{BRAND_INFO.githubHandle}

@@ -47,7 +47,7 @@ export function ContactSection({ onOpenInquiry }: ContactSectionProps) {
               id="contact-start-project-btn"
               type="button"
               onClick={onOpenInquiry}
-              className="group inline-flex items-center gap-3 px-8 py-4 bg-[#C7A96B] text-[#101114] font-mono text-xs uppercase tracking-[0.18em] font-medium hover:bg-[#E6D5A7] transition-colors duration-300 cursor-pointer"
+              className="group min-h-[48px] inline-flex items-center gap-3 px-8 py-3.5 bg-[#C7A96B] text-[#101114] text-sm font-medium tracking-wide hover:bg-[#E6D5A7] transition-colors duration-300 cursor-pointer"
             >
               <span>Start a Project</span>
               <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -58,7 +58,7 @@ export function ContactSection({ onOpenInquiry }: ContactSectionProps) {
               href={BRAND_INFO.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-3 px-8 py-4 border border-[#C7A96B]/35 bg-[#17181B]/80 text-[#F4F2ED] font-mono text-xs uppercase tracking-[0.18em] hover:border-[#C7A96B] hover:text-[#E6D5A7] transition-colors duration-300"
+              className="group min-h-[48px] inline-flex items-center gap-3 px-8 py-3.5 border border-[#C7A96B]/35 bg-[#17181B]/80 text-[#F4F2ED] text-sm font-medium tracking-wide hover:border-[#C7A96B] hover:text-[#E6D5A7] transition-colors duration-300"
             >
               <GitHubIcon className="w-4 h-4 text-[#C7A96B]" />
               <span>Connect on GitHub</span>
