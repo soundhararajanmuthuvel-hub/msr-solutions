@@ -1,8 +1,4 @@
 import { useEffect, useRef } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-gsap.registerPlugin(ScrollTrigger);
 
 interface Vec3 {
   x: number;
@@ -150,17 +146,16 @@ export function BlackGlassSculpture({ triggerRef }: BlackGlassSculptureProps) {
     };
     window.addEventListener('pointermove', onPointerMove, { passive: true });
 
-    let st: ScrollTrigger | undefined;
-    if (!prefersReducedMotion && triggerRef.current) {
-      st = ScrollTrigger.create({
-        trigger: triggerRef.current,
-        start: 'top top',
-        end: 'bottom top',
-        scrub: true,
-        onUpdate: (self) => {
-          state.scrollProgress = self.progress;
-        },
-      });
+    const updateScroll = () => {
+      if (prefersReducedMotion || !triggerRef.current) return;
+      const rect = triggerRef.current.getBoundingClientRect();
+      const heightVal = Math.max(1, rect.height);
+      state.scrollProgress = Math.min(1, Math.max(0, -rect.top / heightVal));
+    };
+
+    if (!prefersReducedMotion) {
+      updateScroll();
+      window.addEventListener('scroll', updateScroll, { passive: true });
     }
 
     const lightDir1 = normalize({ x: 0.65, y: -0.55, z: 0.75 });
@@ -377,8 +372,8 @@ export function BlackGlassSculpture({ triggerRef }: BlackGlassSculptureProps) {
       resizeObserver.disconnect();
       intersectionObserver.disconnect();
       document.removeEventListener('visibilitychange', onVisibilityChange);
+      window.removeEventListener('scroll', updateScroll);
       window.removeEventListener('pointermove', onPointerMove);
-      if (st) st.kill();
     };
   }, [triggerRef]);
 

@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { Code2, Layers, Workflow } from 'lucide-react';
 import { CAPABILITIES, type CapabilityRow } from '../data/portfolio';
 
@@ -17,7 +17,7 @@ export function Capabilities() {
     >
       <div className="max-w-7xl mx-auto px-6 md:px-10">
         {/* Header */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
@@ -30,12 +30,12 @@ export function Capabilities() {
           <h2 className="font-display text-4xl sm:text-5xl md:text-6xl font-bold tracking-[-0.03em] text-[#F4F2ED]">
             From interface to infrastructure.
           </h2>
-        </motion.div>
+        </m.div>
 
         {/* Three Sophisticated Service Rows */}
         <div className="border-t border-[#C7A96B]/20">
           {CAPABILITIES.map((cap, idx) => (
-            <motion.div
+            <m.div
               key={cap.index}
               initial={{ opacity: 0, y: 22 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -89,7 +89,7 @@ export function Capabilities() {
                   </ul>
                 </div>
               </div>
-            </motion.div>
+            </m.div>
           ))}
         </div>
       </div>

@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, m } from 'framer-motion';
 import { ArrowUpRight, X } from 'lucide-react';
 import type { ProjectItem } from '../data/portfolio';
 import { ProjectSchematic } from './ProjectSchematic';
@@ -32,7 +32,7 @@ export function ProjectModal({
   return (
     <AnimatePresence>
       {project && (
-        <motion.div
+        <m.div
           role="dialog"
           aria-modal="true"
           aria-labelledby="project-modal-title"
@@ -43,7 +43,7 @@ export function ProjectModal({
           onClick={onClose}
           className="fixed inset-0 z-50 bg-[#101114]/88 backdrop-blur-xl flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
         >
-          <motion.div
+          <m.div
             ref={modalRef}
             tabIndex={-1}
             initial={{ opacity: 0, y: 24, scale: 0.98 }}
@@ -159,8 +159,8 @@ export function ProjectModal({
                 </button>
               </div>
             </div>
-          </motion.div>
-        </motion.div>
+          </m.div>
+        </m.div>
       )}
     </AnimatePresence>
   );

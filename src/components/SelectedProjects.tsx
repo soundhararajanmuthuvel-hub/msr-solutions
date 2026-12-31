@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { PROJECTS, type ProjectItem } from '../data/portfolio';
 import { ProjectSchematic } from './ProjectSchematic';
@@ -15,7 +15,7 @@ export function SelectedProjects({ onSelectProject }: SelectedProjectsProps) {
     >
       <div className="max-w-7xl mx-auto px-6 md:px-10">
         {/* Section Header */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
@@ -34,12 +34,12 @@ export function SelectedProjects({ onSelectProject }: SelectedProjectsProps) {
             Purpose-built software systems designed around operational clarity,
             structured data, and dependable execution.
           </p>
-        </motion.div>
+        </m.div>
 
         {/* Project Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
           {PROJECTS.map((project, idx) => (
-            <motion.article
+            <m.article
               key={project.id}
               initial={{ opacity: 0, y: 28 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -108,7 +108,7 @@ export function SelectedProjects({ onSelectProject }: SelectedProjectsProps) {
                   </span>
                 </button>
               </div>
-            </motion.article>
+            </m.article>
           ))}
         </div>
       </div>

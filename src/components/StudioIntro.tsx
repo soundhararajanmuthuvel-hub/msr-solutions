@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 
 export function StudioIntro() {
@@ -8,7 +8,7 @@ export function StudioIntro() {
       className="relative bg-[#17181B] py-24 md:py-36 border-t border-[#C7A96B]/12"
     >
       <div className="max-w-7xl mx-auto px-6 md:px-10">
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
@@ -47,7 +47,7 @@ export function StudioIntro() {
               </a>
             </div>
           </div>
-        </motion.div>
+        </m.div>
       </div>
     </section>
   );

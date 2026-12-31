@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { PROCESS_STEPS } from '../data/portfolio';
 
 export function ProcessSection() {
@@ -9,7 +9,7 @@ export function ProcessSection() {
     >
       <div className="max-w-7xl mx-auto px-6 md:px-10">
         {/* Header */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
@@ -22,12 +22,12 @@ export function ProcessSection() {
           <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-[-0.025em] text-[#F4F2ED]">
             A disciplined path from brief to production.
           </h2>
-        </motion.div>
+        </m.div>
 
         {/* Four-Step Horizontal Process */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-[#C7A96B]/20 border border-[#C7A96B]/20">
           {PROCESS_STEPS.map((step, idx) => (
-            <motion.div
+            <m.div
               key={step.index}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -54,7 +54,7 @@ export function ProcessSection() {
                   {step.description}
                 </p>
               </div>
-            </motion.div>
+            </m.div>
           ))}
         </div>
       </div>

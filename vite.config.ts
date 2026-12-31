@@ -11,7 +11,6 @@ export default defineConfig({
         codeSplitting: {
           groups: [
             { name: 'motion', test: /node_modules[\\/]framer-motion/ },
-            { name: 'gsap', test: /node_modules[\\/]gsap/ },
             { name: 'vendor', test: /node_modules/ },
           ],
         },

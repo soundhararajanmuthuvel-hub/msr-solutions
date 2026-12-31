@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, m } from 'framer-motion';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
 import { lockBackgroundScroll, unlockBackgroundScroll } from '../utils/scrollLock';
@@ -119,7 +119,7 @@ export function Navbar({ onOpenInquiry }: NavbarProps) {
 
       <AnimatePresence>
         {mobileOpen && (
-          <motion.div
+          <m.div
             id="mobile-navigation-drawer"
             ref={mobileDrawerRef}
             role="dialog"
@@ -134,7 +134,7 @@ export function Navbar({ onOpenInquiry }: NavbarProps) {
           >
             <nav aria-label="Mobile Navigation" className="flex flex-col gap-4">
               {NAV_LINKS.map((link, idx) => (
-                <motion.button
+                <m.button
                   key={link.href}
                   type="button"
                   initial={{ opacity: 0, x: -16 }}
@@ -145,7 +145,7 @@ export function Navbar({ onOpenInquiry }: NavbarProps) {
                 >
                   <span>{link.label}</span>
                   <span className="font-mono text-xs text-[#C7A96B]">0{idx + 1}</span>
-                </motion.button>
+                </m.button>
               ))}
             </nav>
 
@@ -165,7 +165,7 @@ export function Navbar({ onOpenInquiry }: NavbarProps) {
                 MSR SOLUTIONS — Soundhararajan Muthuvel
               </p>
             </div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </>

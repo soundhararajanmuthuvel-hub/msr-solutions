@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { BlackGlassSculpture } from './BlackGlassSculpture';
 
@@ -31,7 +31,7 @@ export function Hero({ onOpenInquiry }: HeroProps) {
       <div className="relative z-10 max-w-7xl w-full mx-auto px-6 md:px-10 my-auto grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
         {/* Left Editorial Typography */}
         <div className="lg:col-span-7 space-y-6 md:space-y-8">
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
@@ -41,12 +41,12 @@ export function Hero({ onOpenInquiry }: HeroProps) {
             <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#C7A96B]">
               MSR SOLUTIONS — DIGITAL ENGINEERING STUDIO
             </span>
-          </motion.div>
+          </m.div>
 
           <h1 className="font-display text-[clamp(2.75rem,7.2vw,6.15rem)] font-bold leading-[0.94] tracking-[-0.03em] text-[#F4F2ED]">
             {HEADLINE_LINES.map((line, index) => (
               <span key={line} className="block overflow-hidden pb-1">
-                <motion.span
+                <m.span
                   className={`block ${
                     index === 2 ? 'text-[#E6D5A7]' : 'text-[#F4F2ED]'
                   }`}
@@ -59,12 +59,12 @@ export function Hero({ onOpenInquiry }: HeroProps) {
                   }}
                 >
                   {line}
-                </motion.span>
+                </m.span>
               </span>
             ))}
           </h1>
 
-          <motion.p
+          <m.p
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
@@ -72,9 +72,9 @@ export function Hero({ onOpenInquiry }: HeroProps) {
           >
             I’m MSR — a full-stack developer building thoughtful websites,
             practical software and connected business systems.
-          </motion.p>
+          </m.p>
 
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.62, ease: [0.22, 1, 0.36, 1] }}
@@ -97,22 +97,22 @@ export function Hero({ onOpenInquiry }: HeroProps) {
             >
               <span>Start a Conversation</span>
             </button>
-          </motion.div>
+          </m.div>
         </div>
 
         {/* Right 3D Black-Glass Object */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0, scale: 0.94 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
           className="lg:col-span-5 relative h-[220px] sm:h-[360px] lg:h-[500px] w-full flex items-center justify-center"
         >
           <BlackGlassSculpture triggerRef={heroRef} />
-        </motion.div>
+        </m.div>
       </div>
 
       {/* Bottom Hero Bar & Scroll Indicator */}
-      <motion.div
+      <m.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.8, delay: 0.85 }}
@@ -132,7 +132,7 @@ export function Hero({ onOpenInquiry }: HeroProps) {
             <ArrowDown className="w-3.5 h-3.5 text-[#C7A96B] animate-bounce" />
           </span>
         </a>
-      </motion.div>
+      </m.div>
     </section>
   );
 }

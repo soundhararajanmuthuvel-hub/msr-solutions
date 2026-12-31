@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { GitHubIcon } from './GitHubIcon';
 import { BRAND_INFO, TECHNICAL_INTERESTS } from '../data/portfolio';
@@ -12,7 +12,7 @@ export function AboutSection() {
       <div className="max-w-7xl mx-auto px-6 md:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           {/* Left Portrait Frame */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
@@ -54,10 +54,10 @@ export function AboutSection() {
                 </div>
               </div>
             </div>
-          </motion.div>
+          </m.div>
 
           {/* Right Editorial Narrative */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
@@ -124,7 +124,7 @@ export function AboutSection() {
                 <ArrowUpRight className="w-4 h-4 text-[#A7A7A5] shrink-0 group-hover:text-[#E6D5A7] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
             </div>
-          </motion.div>
+          </m.div>
         </div>
       </div>
     </section>
